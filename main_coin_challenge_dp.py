@@ -1,7 +1,7 @@
 """
 Solution for coin change using dynamic programming.
 
-Unlike the greedy solution in main_coin_challenge_greedy.py, this finds the
+Unlikwe the greedy solution in main_coin_challenge_greedy.py, this finds the
 true minimum for any coin set, including the ones where taking the largest
 coin first is a mistake, like dropping the nickel, where 30 cents is DDD,
 not QPPPPP.

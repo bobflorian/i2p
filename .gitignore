@@ -296,3 +296,6 @@ flycheck_*.el
 
 # Process core dumps
 core.[0-9]*
+
+# Claude Code personal overrides
+.claude/settings.local.json

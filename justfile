@@ -1,6 +1,6 @@
 setup:
     uv sync
-    uv run pre-commit install
+    uv run pre-commit install --install-hooks
 
 lint:
     uv run pre-commit run --all-files
@@ -21,3 +21,12 @@ run-complex:
 
 run-error:
     uv run python main_coin_challenge_dp.py --min=1000 --max=1
+
+metrics:
+    uv run radon cc . -a -s -nb --exclude '.venv/*,.tox/*'
+
+metrics-worst:
+    uv run radon cc . -s -nd --exclude '.venv/*,.tox/*'
+
+metrics-mi:
+    uv run radon mi . -s --exclude '.venv/*,.tox/*'

@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(just setup)",
+      "Bash(just test)",
+      "Bash(just lint)",
+      "Bash(just check)",
+      "Bash(just tox)",
+      "Bash(just metrics)",
+      "Bash(just metrics-worst)",
+      "Bash(just metrics-mi)",
+      "Bash(just --list)",
+      "Bash(pytest:*)",
+      "Bash(uv run pytest:*)",
+      "Bash(python -m pytest:*)",
+      "Bash(uv run python -m pytest:*)",
+      "Bash(ruff:*)",
+      "Bash(uv run ruff:*)",
+      "Bash(pre-commit:*)",
+      "Bash(uv run pre-commit:*)",
+      "Bash(radon:*)",
+      "Bash(uv run radon:*)",
+      "Bash(uv run python --version)"
+    ]
+  }
+}

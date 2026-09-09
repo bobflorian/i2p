@@ -10,6 +10,8 @@ dependencies = []
 dev = [
     "pre-commit>=4",
     "pytest>=8",
+    "radon>=6",
+    "ruff>=0.16.1",
     "tox>=4",
 ]
 
@@ -24,4 +26,7 @@ pythonpath = ["."]
 target-version = "py314"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B"]
+select = ["E", "F", "I", "UP", "B", "C90"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10

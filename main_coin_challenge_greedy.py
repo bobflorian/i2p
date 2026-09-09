@@ -64,6 +64,8 @@ def represent_coins(amount, coins=COINS):
 
     taken = take_coins(amount, coins)
 
+    # print(taken.count("Q"), taken.count("D"), taken.count("N"), taken.count("P"))
+
     return None if taken is None else "".join(taken)
 
 
