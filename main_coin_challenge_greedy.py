@@ -21,7 +21,7 @@ import argparse
 from functools import reduce
 from operator import itemgetter
 
-from coins import COINS, render_counts
+from coins import COINS, render_counts, validate_coins
 
 MAX_AMOUNT = 1000
 
@@ -30,7 +30,11 @@ def take_coins(amount, coins=COINS):
     """
     Starting with the largest coin, take as many as possible and then move to
     the next largest coin until the amount is reduced to zero.
+
+    Raises ValueError when a coin value isn't a positive integer.
     """
+
+    validate_coins(coins)
 
     # Sorted here to be defensive against coin definitions that are not largest first.
     largest_first = tuple(sorted(coins, key=itemgetter(1), reverse=True))

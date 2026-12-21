@@ -34,3 +34,28 @@ def render_counts(taken):
     """
 
     return " ".join(f"{count}{symbol}" for symbol, count in Counter(taken).items())
+
+
+def validate_coins(coins: tuple[tuple[str, int], ...]) -> None:
+    """
+    Checks that a coin set can be used to make change.
+
+    Args:
+        coins: (symbol, value) pairs, with values in cents.
+
+    Raises:
+        ValueError: If `coins` is empty, or a value isn't a positive integer.
+            A zero coin would never reduce the amount owed, and a negative
+            one would grow it.
+    """
+
+    if not coins:
+        raise ValueError("The coin set must contain at least one coin")
+
+    for symbol, value in coins:
+        # bool is a subclass of int, but True isn't a coin.
+        if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+            raise ValueError(
+                f"Every coin must be a positive whole number of cents: "
+                f"coin {symbol!r} has value {value!r}"
+            )

@@ -13,7 +13,7 @@ import argparse
 from itertools import accumulate
 from operator import itemgetter
 
-from coins import COINS, render_counts
+from coins import COINS, render_counts, validate_coins
 
 # The largest amount the CLI will compute.  The dynamic programming solution
 # builds a table proportional to this, so it is a guard.
@@ -25,7 +25,8 @@ def coin_table(target, coins=COINS):
     Returns the coins making up every amount from zero through `target`,
     using None for amounts this coin set cannot reach.
 
-    Raises ValueError when `target` is outside the supported range.
+    Raises ValueError when `target` is outside the supported range, or when a
+    coin value isn't a positive integer.
 
     Each amount is solved from smaller amounts already solved: try adding
     each coin to the best solution for the remaining amount, then keep the
@@ -44,6 +45,8 @@ def coin_table(target, coins=COINS):
 
     if not 0 <= target <= MAX_AMOUNT:
         raise ValueError(f"Amount must be between 0 and {MAX_AMOUNT}")
+
+    validate_coins(coins)
 
     largest_first = tuple(sorted(coins, key=itemgetter(1), reverse=True))
 
