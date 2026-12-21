@@ -19,6 +19,9 @@ run-simple:
 run-complex:
     uv run python main_coin_challenge_dp.py --min=1 --max=100
 
+run-change:
+    uv run python make_change.py --amount=19.99 --paid=50
+
 run-error:
     uv run python main_coin_challenge_dp.py --min=1000 --max=1
 

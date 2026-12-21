@@ -13,7 +13,7 @@ import argparse
 from itertools import accumulate
 from operator import itemgetter
 
-from coins import COINS
+from coins import COINS, render_counts
 
 # The largest amount the CLI will compute.  The dynamic programming solution
 # builds a table proportional to this, so it is a guard.
@@ -131,16 +131,17 @@ def main():
         parser.error(f"--max ({args.max}) must not be less than --min ({args.min})")
 
     # Built once rather than per amount
-    table = change_table(args.max, COINS)
+    table = coin_table(args.max, COINS)
 
     # Iterate over the input range of amounts, from args.min to args.max,
-    # and print the representation of coins for each amount.
+    # and print the count of each denomination for each amount.
     for cents in range(args.min, args.max + 1):
-        result = table[cents]
+        taken = table[cents]
 
         # Display output separate from logic, so that the output can
         # be captured and used in other scripts or pipelines.
-        print(f"{cents} | {'IMPOSSIBLE' if result is None else result}")
+        result = "IMPOSSIBLE" if taken is None else render_counts(taken)
+        print(f"{cents} | {result}")
 
 
 if __name__ == "__main__":

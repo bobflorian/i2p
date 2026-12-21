@@ -21,7 +21,7 @@ import argparse
 from functools import reduce
 from operator import itemgetter
 
-from coins import COINS
+from coins import COINS, render_counts
 
 MAX_AMOUNT = 1000
 
@@ -64,8 +64,6 @@ def represent_coins(amount, coins=COINS):
 
     taken = take_coins(amount, coins)
 
-    # print(taken.count("Q"), taken.count("D"), taken.count("N"), taken.count("P"))
-
     return None if taken is None else "".join(taken)
 
 
@@ -92,13 +90,14 @@ def main():
         parser.error(f"--max ({args.max}) must not be less than --min ({args.min})")
 
     # Iterate over the input range of amounts, from args.min to args.max,
-    # and print the representation of coins for each amount.
+    # and print the count of each denomination for each amount.
     for iter_index in range(args.min, args.max + 1):
-        result = represent_coins(iter_index, COINS)
+        taken = take_coins(iter_index, COINS)
 
         # Display output separate from logic, so that the output can
         # be captured and used in other scripts or pipelines.
-        print(f"{iter_index} | {'IMPOSSIBLE' if result is None else result}")
+        result = "IMPOSSIBLE" if taken is None else render_counts(taken)
+        print(f"{iter_index} | {result}")
 
 
 if __name__ == "__main__":
