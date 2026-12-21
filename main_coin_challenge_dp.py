@@ -13,7 +13,7 @@ import argparse
 from itertools import accumulate
 from operator import itemgetter
 
-from coins import COINS
+from coins import COINS, render_counts, validate_coins
 
 # The largest amount the CLI will compute.  The dynamic programming solution
 # builds a table proportional to this, so it is a guard.
@@ -25,7 +25,8 @@ def coin_table(target, coins=COINS):
     Returns the coins making up every amount from zero through `target`,
     using None for amounts this coin set cannot reach.
 
-    Raises ValueError when `target` is outside the supported range.
+    Raises ValueError when `target` is outside the supported range, or when a
+    coin value isn't a positive integer.
 
     Each amount is solved from smaller amounts already solved: try adding
     each coin to the best solution for the remaining amount, then keep the
@@ -44,6 +45,8 @@ def coin_table(target, coins=COINS):
 
     if not 0 <= target <= MAX_AMOUNT:
         raise ValueError(f"Amount must be between 0 and {MAX_AMOUNT}")
+
+    validate_coins(coins)
 
     largest_first = tuple(sorted(coins, key=itemgetter(1), reverse=True))
 
@@ -131,16 +134,17 @@ def main():
         parser.error(f"--max ({args.max}) must not be less than --min ({args.min})")
 
     # Built once rather than per amount
-    table = change_table(args.max, COINS)
+    table = coin_table(args.max, COINS)
 
     # Iterate over the input range of amounts, from args.min to args.max,
-    # and print the representation of coins for each amount.
+    # and print the count of each denomination for each amount.
     for cents in range(args.min, args.max + 1):
-        result = table[cents]
+        taken = table[cents]
 
         # Display output separate from logic, so that the output can
         # be captured and used in other scripts or pipelines.
-        print(f"{cents} | {'IMPOSSIBLE' if result is None else result}")
+        result = "IMPOSSIBLE" if taken is None else render_counts(taken)
+        print(f"{cents} | {result}")
 
 
 if __name__ == "__main__":
